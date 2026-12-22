@@ -107,7 +107,7 @@ export default function HomePage() {
             src="/start-drucker.webp"
             alt="Geschlossener 3D-Drucker mit fertig gedrucktem Pfeilzahnrad"
             fetchpriority="high"
-            className="mx-auto block aspect-[1170/1400] max-h-[50svh] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:max-h-none lg:object-[70%_30%]"
+            className="mx-auto block aspect-[1170/1400] max-h-[50svh] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:max-h-none lg:object-[30%_30%]"
           />
         </picture>
         {/* Verlauf, damit der Text lesbar bleibt und das Bild weich in die Seite übergeht */}
@@ -121,7 +121,7 @@ export default function HomePage() {
         />
 
         <div className="relative mx-auto -mt-16 max-w-7xl bg-gradient-to-b from-transparent via-neutral-950 via-15% to-neutral-950 px-4 pb-10 pt-8 sm:px-6 lg:mt-0 lg:flex lg:h-full lg:items-center lg:bg-none lg:py-0">
-          <div className="max-w-xl">
+          <div className="max-w-xl lg:max-w-lg xl:max-w-xl">
             <HeroCopy onCta={openServiceRequest} />
           </div>
         </div>
