@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useRef, useState } from "react";
+import { useState } from "react";
 import PageMeta from "../components/PageMeta";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -13,39 +13,26 @@ import ArtworksTeaserSection from "../components/sections/ArtworksTeaserSection"
 import FactsBar from "../components/sections/FactsBar";
 import WerkstattGallery from "../components/sections/WerkstattGallery";
 import useContactForm from "../hooks/useContactForm";
-import usePrinterScene from "../hooks/usePrinterScene";
 
-const PrinterScrollBackground = lazy(() => import("../components/PrinterScrollBackground"));
-
-// Textstationen im Druck-Abschnitt: [einblenden ab, ausblenden ab] im Scroll-Fortschritt 0..1
+// Ablauf in drei Schritten
 const STEPS = [
   {
-    range: [0.18, 0.4],
     no: "01",
     title: "Datei rein, Werkstoff raus.",
     text: "STL, STEP oder nur eine Skizze: Ich prüfe die Datei und wähle den Werkstoff passend zu Belastung, Temperatur und Einsatzort.",
   },
   {
-    range: [0.44, 0.66],
     no: "02",
     title: "Schicht für Schicht.",
     text: "Das Bauteil entsteht Lage für Lage, maßhaltig und belastbar. Auch komplexe Geometrien wie diese Pfeilverzahnung.",
   },
   {
-    range: [0.7, 1.01],
     no: "03",
     title: "Fertig zum Einbau.",
     text: "Abgekühlt, nachbearbeitet und geprüft – direkt bereit für den Einsatz.",
     cta: true,
   },
 ];
-
-function fade(p, [a, b]) {
-  const edge = 0.08;
-  const fin = Math.min(1, Math.max(0, (p - a) / edge));
-  const fout = b > 1 ? 1 : Math.min(1, Math.max(0, (b - p) / edge));
-  return Math.min(fin, fout);
-}
 
 function HeroCopy({ onCta }) {
   return (
@@ -86,48 +73,7 @@ function HeroCopy({ onCta }) {
   );
 }
 
-// Standbild des Druckers für Geräte, auf denen die 3D-Szene nicht läuft
-function StaticPoster() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 bg-neutral-950">
-      <img
-        src="/printer-poster.webp?v=2"
-        alt=""
-        decoding="async"
-        className="h-full w-full object-cover object-[70%_center] opacity-90"
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 60% at 60% 45%, transparent 0%, rgba(9,9,10,0.55) 70%, rgba(9,9,10,0.9) 100%)",
-        }}
-      />
-      <div className="absolute inset-0 bg-neutral-950/30" />
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const scene = usePrinterScene();
-  const stageRef = useRef(null);
-  const heroRef = useRef(null);
-  const stepRefs = useRef([]);
-  const scrollHintRef = useRef(null);
-
-  const handleProgress = useCallback((p) => {
-    const apply = (el, o, dir = 1) => {
-      if (!el) return;
-      el.style.opacity = String(o);
-      el.style.transform = `translateY(${(1 - o) * 24 * dir}px)`;
-      el.style.pointerEvents = o > 0.5 ? "auto" : "none";
-      el.style.visibility = o < 0.01 ? "hidden" : "visible";
-    };
-    apply(heroRef.current, 1 - Math.min(1, Math.max(0, (p - 0.04) / 0.08)), -1);
-    if (scrollHintRef.current) scrollHintRef.current.style.opacity = String(p < 0.9 ? 1 : 0);
-    STEPS.forEach((step, i) => apply(stepRefs.current[i], fade(p, step.range)));
-  }, []);
-
   const [selectedImage, setSelectedImage] = useState(null);
 
   const {
@@ -149,90 +95,56 @@ export default function HomePage() {
   const openServiceRequest = () => openContactModal("3D-Druck Dienstleistung", "service");
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-neutral-950 text-white">
       <PageMeta description="Individuelle Fertigteile, technische 3D-Drucklösungen und mehrschichtige 3D-Artworks aus einer Hand." />
-      {scene.enabled && scene.ready && (
-        <Suspense fallback={null}>
-          <PrinterScrollBackground stageRef={stageRef} onProgress={handleProgress} />
-        </Suspense>
-      )}
-      {!scene.enabled && <StaticPoster />}
       <Header onOpenContactModal={openContactModal} />
 
-      {scene.enabled ? (
-        /* Druck-Abschnitt: 250vh Scrollweg, Inhalt bleibt kleben.
-           Texte blenden mit breiterem Übergang (siehe fade), damit sie auch mit dem Mausrad weich wirken. */
-        <section ref={stageRef} className="relative z-10 -mt-16 h-[250vh] md:-mt-[69px]">
-          <div className="sticky top-0 h-[100svh] overflow-hidden">
-            <div className="relative mx-auto flex h-full max-w-7xl items-end px-4 pb-10 pt-20 md:items-center md:pb-0 sm:px-6 md:pt-24">
-              <div ref={heroRef} className="absolute inset-x-4 max-w-xl rounded-2xl bg-neutral-950/70 p-5 backdrop-blur-md sm:inset-x-6 md:bg-transparent md:p-0 md:backdrop-blur-none">
-                <HeroCopy onCta={openServiceRequest} />
-              </div>
+      {/* Hero mit festem Bild: am großen Bildschirm rechts neben dem Text, am Handy darüber */}
+      <section className="relative overflow-hidden lg:h-[calc(100svh-69px)] lg:max-h-[960px] lg:min-h-[620px]">
+        <picture>
+          <source media="(max-width: 1023px)" srcSet="/start-drucker-hoch.webp" />
+          <img
+            src="/start-drucker.webp"
+            alt="Geschlossener 3D-Drucker mit fertig gedrucktem Pfeilzahnrad"
+            fetchpriority="high"
+            className="mx-auto block aspect-[1170/1400] max-h-[50svh] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:max-h-none lg:object-[70%_30%]"
+          />
+        </picture>
+        {/* Verlauf, damit der Text lesbar bleibt und das Bild weich in die Seite übergeht */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-neutral-950 via-neutral-950/60 via-35% to-transparent to-60% lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-neutral-950 to-transparent lg:block"
+        />
 
-              {STEPS.map((step, i) => (
-                <div
-                  key={step.no}
-                  ref={(el) => (stepRefs.current[i] = el)}
-                  className="absolute inset-x-4 max-w-md rounded-2xl bg-neutral-950/70 p-5 backdrop-blur-md sm:inset-x-6 md:bg-transparent md:p-0 md:backdrop-blur-none"
-                  style={{ opacity: 0, visibility: "hidden" }}
-                >
-                  <span className="font-mono text-sm text-accent">{step.no} / 03</span>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">{step.title}</h2>
-                  <p className="mt-5 text-sm leading-relaxed text-neutral-300 sm:text-base">{step.text}</p>
-                  {step.cta && (
-                    <button
-                      onClick={openServiceRequest}
-                      className="mt-8 rounded-lg bg-accent px-6 py-3 font-medium text-neutral-950 transition hover:bg-accent-light"
-                    >
-                      Projekt anfragen
-                    </button>
-                  )}
-                </div>
-              ))}
-
-              <p
-                ref={scrollHintRef}
-                className="absolute bottom-8 right-4 hidden items-center gap-3 text-xs uppercase tracking-[0.2em] text-neutral-450 transition-opacity duration-500 sm:right-6 md:flex"
-              >
-                Scrollen druckt weiter
-                <span className="inline-block h-8 w-px animate-pulse bg-accent" />
-              </p>
-            </div>
+        <div className="relative mx-auto -mt-16 max-w-7xl bg-gradient-to-b from-transparent via-neutral-950 via-15% to-neutral-950 px-4 pb-10 pt-8 sm:px-6 lg:mt-0 lg:flex lg:h-full lg:items-center lg:bg-none lg:py-0">
+          <div className="max-w-xl">
+            <HeroCopy onCta={openServiceRequest} />
           </div>
-        </section>
-      ) : (
-        /* Standbild-Variante: normales Layout ohne Scroll-Animation */
-        <section className="relative z-10 -mt-16 md:-mt-[69px]">
-          <div className="mx-auto max-w-7xl px-4 pb-4 pt-32 sm:px-6 md:pt-44">
-            <div className="max-w-xl rounded-2xl bg-neutral-950/70 p-5 backdrop-blur-md md:bg-transparent md:p-0 md:backdrop-blur-none">
-              <HeroCopy onCta={openServiceRequest} />
-            </div>
-
-            <ol className="mt-16 grid gap-4 md:grid-cols-3">
-              {STEPS.map((step) => (
-                <li
-                  key={step.no}
-                  className="flex flex-col rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6 backdrop-blur-sm"
-                >
-                  <span className="font-mono text-sm text-accent">{step.no} / 03</span>
-                  <h2 className="mt-3 text-2xl font-semibold tracking-tight">{step.title}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-neutral-300">{step.text}</p>
-                  {step.cta && (
-                    <button
-                      onClick={openServiceRequest}
-                      className="mt-6 self-start rounded-lg bg-accent px-6 py-3 font-medium text-neutral-950 transition hover:bg-accent-light"
-                    >
-                      Projekt anfragen
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <main id="leistungen" className="relative z-10 mx-auto max-w-7xl scroll-mt-20 px-4 pb-12 sm:px-6 sm:pb-16 md:pb-24">
+        <ol className="mb-12 grid gap-4 pt-4 md:grid-cols-3">
+          {STEPS.map((step) => (
+            <li key={step.no} className="flex flex-col rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6">
+              <span className="font-mono text-sm text-accent">{step.no} / 03</span>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{step.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-300">{step.text}</p>
+              {step.cta && (
+                <button
+                  onClick={openServiceRequest}
+                  className="mt-6 self-start rounded-lg bg-accent px-6 py-3 font-medium text-neutral-950 transition hover:bg-accent-light"
+                >
+                  Projekt anfragen
+                </button>
+              )}
+            </li>
+          ))}
+        </ol>
         <FactsBar />
         <ServiceTeaserSection onRequest={openContactModal} onPreview={setSelectedImage} />
         <FertigteileTeaserSection />

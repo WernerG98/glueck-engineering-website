@@ -60,7 +60,7 @@ export default function Header({ onOpenContactModal }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-neutral-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-neutral-950/95">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 border-b border-neutral-800/80 px-4 py-3 sm:px-6">
         <Link to="/" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
           <LogoMark className="h-10 w-10 md:h-11 md:w-11" />

@@ -21,7 +21,7 @@ export default function FactsBar() {
       <Reveal>
         <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-800 [gap:1px] md:grid-cols-4">
           {FACTS.map((fact) => (
-            <div key={fact.label} className="flex flex-col justify-between gap-3 bg-neutral-950/90 p-5 backdrop-blur-md sm:p-6">
+            <div key={fact.label} className="flex flex-col justify-between gap-3 bg-neutral-950 p-5 sm:p-6">
               <dt className="order-2 text-sm leading-snug text-neutral-400">{fact.label}</dt>
               <dd className="order-1 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 {fact.value}
