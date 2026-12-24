@@ -2,76 +2,19 @@ import { useState } from "react";
 import PageMeta from "../components/PageMeta";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import ArrowLink from "../components/ArrowLink";
 import ContactModal from "../components/ContactModal";
 import FloatingContactButton from "../components/FloatingContactButton";
 import ImageModal from "../components/ImageModal";
-import Reveal from "../components/Reveal";
-import HeroGear3D from "../components/HeroGear3D";
 import FertigteileTeaserSection from "../components/sections/FertigteileTeaserSection";
-import ServiceTeaserSection from "../components/sections/ServiceTeaserSection";
+import LeistungenSection from "../components/sections/LeistungenSection";
+import AblaufSection from "../components/sections/AblaufSection";
 import ArtworksTeaserSection from "../components/sections/ArtworksTeaserSection";
 import FactsBar from "../components/sections/FactsBar";
 import WerkstattGallery from "../components/sections/WerkstattGallery";
 import useContactForm from "../hooks/useContactForm";
 
-// Ablauf in drei Schritten
-const STEPS = [
-  {
-    no: "01",
-    title: "Datei rein, Werkstoff raus.",
-    text: "STL, STEP oder nur eine Skizze: Ich prüfe die Datei und wähle den Werkstoff passend zu Belastung, Temperatur und Einsatzort.",
-  },
-  {
-    no: "02",
-    title: "Schicht für Schicht.",
-    text: "Das Bauteil entsteht Lage für Lage, maßhaltig und belastbar. Auch komplexe Geometrien wie diese Pfeilverzahnung.",
-  },
-  {
-    no: "03",
-    title: "Fertig zum Einbau.",
-    text: "Abgekühlt, nachbearbeitet und geprüft – direkt bereit für den Einsatz.",
-    cta: true,
-  },
-];
-
-function HeroCopy({ onCta }) {
-  return (
-    <Reveal>
-      <div className="flex items-center gap-4">
-        <HeroGear3D className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
-        <span className="eyebrow">Fertigteile · 3D-Druck · Artworks</span>
-      </div>
-
-      <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
-        Teile, die funktionieren.
-        <br />
-        <span className="text-neutral-400">Designs, die auffallen.</span>
-      </h1>
-
-      <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-300">
-        Individuelle Fertigteile, technische 3D-Drucklösungen und mehrschichtige 3D-Artworks aus einer Hand.
-      </p>
-
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <button
-          onClick={onCta}
-          className="rounded-lg bg-accent px-6 py-3 font-medium text-neutral-950 transition hover:bg-accent-light"
-        >
-          Datei hochladen &amp; Angebot erhalten
-        </button>
-        <a
-          href="#leistungen"
-          className="group inline-flex items-center justify-center gap-2 py-2 text-sm font-medium text-neutral-300 transition hover:text-white"
-        >
-          Zu den Leistungen
-          <svg viewBox="0 0 24 24" className="h-4 w-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
-          </svg>
-        </a>
-      </div>
-    </Reveal>
-  );
-}
+const CONTACT_EMAIL = "info@glueckengineering.com";
 
 export default function HomePage() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -122,39 +65,58 @@ export default function HomePage() {
 
         <div className="relative mx-auto -mt-16 max-w-7xl bg-gradient-to-b from-transparent via-neutral-950 via-15% to-neutral-950 px-4 pb-10 pt-8 sm:px-6 lg:mt-0 lg:flex lg:h-full lg:items-center lg:bg-none lg:py-0">
           <div className="max-w-xl lg:max-w-lg xl:max-w-xl">
-            <HeroCopy onCta={openServiceRequest} />
+            <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+              Teile, die funktionieren. <span className="text-neutral-400">Designs, die auffallen.</span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-neutral-300">
+              3D-Druck nach deiner Datei, Ersatzteile für VW Bus und Motorrad, Fotos als 3D-Artwork. Gefertigt in Niederbayern.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <button
+                onClick={openServiceRequest}
+                className="rounded-lg bg-accent px-6 py-3.5 font-medium text-neutral-950 transition-colors hover:bg-accent-light"
+              >
+                Datei hochladen &amp; Angebot erhalten
+              </button>
+              <ArrowLink to="/fertigteile">Fertigteile ansehen</ArrowLink>
+            </div>
           </div>
         </div>
       </section>
 
-      <main id="leistungen" className="relative z-10 mx-auto max-w-7xl scroll-mt-20 px-4 pb-12 sm:px-6 sm:pb-16 md:pb-24">
-        <ol className="mb-12 grid gap-4 pt-4 md:grid-cols-3">
-          {STEPS.map((step) => (
-            <li key={step.no} className="flex flex-col rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6">
-              <span className="font-mono text-sm text-accent">{step.no} / 03</span>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{step.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-300">{step.text}</p>
-              {step.cta && (
-                <button
-                  onClick={openServiceRequest}
-                  className="mt-6 self-start rounded-lg bg-accent px-6 py-3 font-medium text-neutral-950 transition hover:bg-accent-light"
-                >
-                  Projekt anfragen
-                </button>
-              )}
-            </li>
-          ))}
-        </ol>
-        <FactsBar />
-        <ServiceTeaserSection onRequest={openContactModal} onPreview={setSelectedImage} />
-        <FertigteileTeaserSection />
-        <WerkstattGallery onPreview={setSelectedImage} />
+      <main>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <FactsBar />
+          <LeistungenSection />
+          <FertigteileTeaserSection />
+        </div>
+
         <ArtworksTeaserSection onRequest={openContactModal} onPreview={setSelectedImage} />
+
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <AblaufSection />
+          <WerkstattGallery onPreview={setSelectedImage} />
+
+          <section className="pt-20 sm:pt-24 lg:pt-32">
+            <h2 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Eine Skizze reicht <span className="text-neutral-400">für den Anfang.</span>
+            </h2>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <button
+                onClick={openServiceRequest}
+                className="rounded-lg bg-accent px-6 py-3.5 font-medium text-neutral-950 transition-colors hover:bg-accent-light"
+              >
+                Projekt anfragen
+              </button>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-neutral-300 transition-colors hover:text-white">
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </section>
+        </div>
       </main>
 
-      <div className="relative z-10">
-        <Footer />
-      </div>
+      <Footer />
 
       <ImageModal selectedImage={selectedImage} onClose={() => setSelectedImage(null)} />
 

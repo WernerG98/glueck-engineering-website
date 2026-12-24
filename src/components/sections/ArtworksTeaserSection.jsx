@@ -1,49 +1,54 @@
-import { Link } from "react-router-dom";
-import Reveal from "../Reveal";
-import BeforeAfterSlider from "../BeforeAfterSlider";
+import ArrowLink from "../ArrowLink";
+import { artworkInfos } from "../../data/artworks";
 
-export default function ArtworksTeaserSection({ onRequest }) {
+// Größe und Preis aus den Artwork-Daten; Bildrechte stehen auf der Artwork-Seite
+const INFOS = artworkInfos.filter((info) => info.label !== "Bildrechte");
+
+export default function ArtworksTeaserSection({ onRequest, onPreview }) {
   return (
-    <section className="mt-16 sm:mt-20 md:mt-24">
-      <Reveal className="grid gap-6 rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6 sm:gap-8 sm:p-8 md:grid-cols-2 md:items-center md:p-10">
-        <div className="order-2 md:order-1">
-          <BeforeAfterSlider
-            beforeSrc="/Artwork_Stanced_E46_6.webp"
-            afterSrc="/Artwork_E46_Ergebnis_Cropped.webp"
-            beforeLabel="Motiv"
-            afterLabel="Fertiges Artwork"
-            className="h-64 sm:h-80 md:h-full"
+    <section className="mt-20 bg-neutral-900 sm:mt-24 lg:mt-32">
+      <div className="mx-auto grid max-w-7xl lg:grid-cols-[7fr_5fr]">
+        <button
+          type="button"
+          onClick={() => onPreview?.("/Artwork_Praesentation_Wand.webp")}
+          aria-label="Bild vergrößern"
+          className="block min-h-0 lg:-ml-[max(0px,calc((100vw-80rem)/2))]"
+        >
+          <img
+            src="/Artwork_Praesentation_Wand.webp"
+            alt="Drei gerahmte 3D-Artworks an einer Wand: BMW E46, Motor und VW Bus am See"
+            loading="lazy"
+            className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:min-h-[560px]"
           />
-        </div>
+        </button>
 
-        <div className="order-1 text-left md:order-2">
-          <span className="eyebrow">Artworks</span>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Individuelle 3D-Artworks</h2>
-
-          <p className="mt-4 text-base leading-relaxed text-neutral-300">
-            Jedes Motiv wird in ein mehrschichtiges 3D-Artwork mit ausgeprägter Tiefenwirkung verwandelt. Möglich sind schwarz-weiße und mehrfarbige Ausführungen mit bis zu sechs Farben.
-            <br />
-            <br />
-            Auf der eigenen Artwork-Seite gibt es Beispiele, den Ablauf und alle wichtigen Informationen auf einen Blick.
+        <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:py-20 lg:pl-14">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Dein Foto, zum Anfassen</h2>
+          <p className="mt-5 leading-relaxed text-neutral-300">
+            Ein 3D-Artwork ist ein echtes Höhenbild. Von Weitem wirkt es wie ein Foto, aus der Nähe siehst und fühlst du die
+            Schichten, und im Licht verändert sich das Bild mit dem Blickwinkel.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link
-              to="/artworks"
-              className="inline-block rounded-lg bg-accent px-6 py-3 text-center font-medium text-neutral-950 transition hover:bg-accent-light"
-            >
-              Mehr erfahren
-            </Link>
+          <dl className="mt-7 divide-y divide-neutral-800 border-y border-neutral-800">
+            {INFOS.map((info) => (
+              <div key={info.label} className="grid grid-cols-[5rem_1fr] gap-4 py-3">
+                <dt className="text-neutral-400">{info.label}</dt>
+                <dd className="text-neutral-100">{info.text}</dd>
+              </div>
+            ))}
+          </dl>
 
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <button
               onClick={() => onRequest("Individuelles 3D-Artwork", "custom")}
-              className="inline-block rounded-lg border border-neutral-700 px-6 py-3 text-center transition hover:border-neutral-500 hover:bg-neutral-900"
+              className="rounded-lg bg-accent px-6 py-3 font-medium text-neutral-950 transition-colors hover:bg-accent-light"
             >
-              Direkt anfragen
+              Foto schicken
             </button>
+            <ArrowLink to="/artworks">Beispiele ansehen</ArrowLink>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
