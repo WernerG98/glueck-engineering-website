@@ -17,7 +17,7 @@ const WEGE = [
     image: "/Honda_XRV_RD07_Spritzschutz_Schwinge_hinten.webp",
     alt: "Gedruckter Spritzschutz, montiert an einer Honda XRV750",
     title: "Fertigteil bestellen",
-    text: `Ersatz- und Zubehörteile für VW Bus und Honda XRV750, fertig konstruiert und zum Festpreis ab ${minPriceLabel}.`,
+    text: `Ersatz- und Zubehörteile für VW Bus und Honda XRV750, fertig konstruiert und auf Bestellung gedruckt. Festpreis ab ${minPriceLabel}.`,
     link: "Zu den Fertigteilen",
   },
   {

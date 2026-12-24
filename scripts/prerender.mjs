@@ -23,7 +23,7 @@ const CONTACT_EMAIL = "info@glueckengineering.com";
 // Muss zu den <PageMeta>-Angaben in src/pages passen (wird unten geprüft).
 const ROUTES = [
   { path: "/service", file: "ServicePage.jsx", title: "3D-Druck Dienstleistung", description: "Individuelle 3D-Drucklösungen für funktionale Bauteile, Prototypen und Kleinserien – von der Beratung bis zur fertigen Bauteilproduktion." },
-  { path: "/fertigteile", file: "FertigteilePage.jsx", title: "Fertigteile", description: "Passgenaue Ersatz- und Zubehörteile für VW Bus (T3/T4/T5/T6) und weitere Fahrzeuge, direkt ab Lager fertigbar.", jsonLd: { id: "fertigteile-structured-data", key: "fertigteileStructuredData" } },
+  { path: "/fertigteile", file: "FertigteilePage.jsx", title: "Fertigteile", description: "Passgenaue Ersatz- und Zubehörteile für VW Bus (T3/T4/T5/T6) und weitere Fahrzeuge, zum Festpreis und auf Bestellung gedruckt.", jsonLd: { id: "fertigteile-structured-data", key: "fertigteileStructuredData" } },
   { path: "/artworks", file: "ArtworksPage.jsx", title: "3D-Artworks", description: "Individuelle, mehrschichtige 3D-Artworks mit ausgeprägter Tiefenwirkung, schwarz-weiß oder mehrfarbig nach deinem Motiv." },
   { path: "/materialien", file: "MaterialienPage.jsx", title: "Material-Guide", description: "Vergleich aller verwendeten 3D-Druck-Filamente nach Hitzebeständigkeit, Festigkeit, Flexibilität, UV-Beständigkeit und Preisklasse." },
   { path: "/faq", file: "FAQPage.jsx", title: "Häufige Fragen", description: "Antworten auf häufige Fragen zu Lieferzeit, Materialien, Ablauf und Bestellung bei Glück Engineering.", jsonLd: { id: "faq-structured-data", key: "faqStructuredData" } },

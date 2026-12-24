@@ -36,7 +36,7 @@ export const fertigteileStructuredData = {
         "@type": "Offer",
         price: parsePrice(item.price),
         priceCurrency: "EUR",
-        availability: "https://schema.org/InStock",
+        availability: "https://schema.org/MadeToOrder",
         url: `${SITE_URL}/fertigteile`,
       },
     },

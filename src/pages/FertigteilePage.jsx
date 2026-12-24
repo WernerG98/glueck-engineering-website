@@ -49,7 +49,7 @@ export default function FertigteilePage() {
       <PageBackdrop />
       <PageMeta
         title="Fertigteile"
-        description="Passgenaue Ersatz- und Zubehörteile für VW Bus (T3/T4/T5/T6) und weitere Fahrzeuge, direkt ab Lager fertigbar."
+        description="Passgenaue Ersatz- und Zubehörteile für VW Bus (T3/T4/T5/T6) und weitere Fahrzeuge, zum Festpreis und auf Bestellung gedruckt."
       />
       <Header onOpenContactModal={openContactModal} />
 
@@ -63,12 +63,12 @@ export default function FertigteilePage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-300">
-              Passgenaue Ersatz- und Zubehörteile für ausgewählte Fahrzeuge, direkt ab Lager fertigbar.
+              Passgenaue Ersatz- und Zubehörteile für ausgewählte Fahrzeuge. Jedes Teil ist fertig konstruiert und wird nach deiner Bestellung gedruckt.
               Bei Bedarf an anderen Farben oder Stückzahlen einfach in der Anfrage angeben.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-300">
-              {["Direkt ab Lager fertigbar", "Andere Farben auf Anfrage", "Jedes Teil in 3D drehbar"].map((point) => (
+              {["Auf Bestellung gedruckt", "Andere Farben auf Anfrage", "Jedes Teil in 3D drehbar"].map((point) => (
                 <li key={point} className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent/15 text-accent" aria-hidden="true">
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3">
